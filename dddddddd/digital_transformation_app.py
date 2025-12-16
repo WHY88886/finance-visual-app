@@ -19,11 +19,10 @@ st.title('企业数字化转型指数查询系统')
 
 # 加载Excel数据
 @st.cache_data  # 缓存数据，提高加载速度
-def load_data(file_path='两版合并后的年报数据_完整版.xlsx'):
-    """加载并返回Excel数据"""
+def load_data():
     try:
         # 读取Excel文件
-        df = pd.read_excel(file_path)
+        df = pd.read_excel('两版合并后的年报数据_完整版.xlsx')
         # 检查必要的列是否存在
         required_columns = ['股票代码', '年份', '企业名称', '数字化转型指数']
         missing_columns = [col for col in required_columns if col not in df.columns]
@@ -36,7 +35,7 @@ def load_data(file_path='两版合并后的年报数据_完整版.xlsx'):
         df['股票代码'] = df['股票代码'].astype(str)
         return df
     except FileNotFoundError:
-        st.error(f"未找到数据文件: {file_path}")
+        st.error("未找到数据文件: 两版合并后的年报数据_完整版.xlsx")
         return None
     except Exception as e:
         st.error(f"加载数据失败: {str(e)}")
@@ -121,6 +120,6 @@ if df is not None:
         # 在Streamlit中显示图表
         st.pyplot(fig)
     else:
-        st.warning("无法生成趋势图，请检查数据")
+        st.warning("未找到'数字化转型指数'列或数据为空，无法生成趋势图")
 else:
     st.error("数据加载失败，请检查Excel文件是否存在且格式正确")
